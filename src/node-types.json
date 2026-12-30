@@ -107,6 +107,10 @@
             "named": true
           },
           {
+            "type": "phony",
+            "named": true
+          },
+          {
             "type": "template_list",
             "named": true
           },
@@ -3157,6 +3161,10 @@
   {
     "type": "override",
     "named": false
+  },
+  {
+    "type": "phony",
+    "named": true
   },
   {
     "type": "preproc_directive",

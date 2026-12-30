@@ -1,0 +1,23 @@
+==================
+Phony assignment
+==================
+
+fn a() {
+  _ = b(1);
+}
+---
+
+(translation_unit
+  (global_decl
+    (function_decl
+      (function_header
+        (identifier))
+      (compound_statement
+        (statement
+          (assignment_statement
+            (phony)
+            (call_expression
+              (identifier)
+              (argument_list
+                (int_literal
+                  (decimal_int_literal))))))))))
