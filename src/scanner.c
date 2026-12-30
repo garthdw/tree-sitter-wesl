@@ -791,7 +791,12 @@ static void classify_template_args(Scanner *scanner, Lexer *lexer) {
   // left-shift-equal)
   bitqueue_push_back(&scanner->state.lt_is_tmpl, false);
 
-  while (!stack_entry_array_empty(&lt_stack) && !lexer_match(lexer, kEOF)) {
+  // An iteration adds at most two bits to a queue. Past its capacity, '<' and
+  // '>' are read as operators.
+  while (!stack_entry_array_empty(&lt_stack) &&
+         bitqueue_count(&scanner->state.lt_is_tmpl) + 2 <= BITQUEUE_CAPACITY &&
+         bitqueue_count(&scanner->state.gt_is_tmpl) + 2 <= BITQUEUE_CAPACITY &&
+         !lexer_match(lexer, kEOF)) {
     lexer_skip_blankspace(lexer);
 
     if (lexer_match_block_comment(lexer)) {
