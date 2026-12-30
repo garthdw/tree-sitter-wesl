@@ -1,0 +1,40 @@
+==================
+Attribute on a switch clause
+==================
+
+fn a() {
+  switch b {
+    @if(c)
+    case 0u: {}
+    @if(d) default: {}
+  }
+}
+---
+
+(translation_unit
+  (global_decl
+    (function_decl
+      (function_header
+        (identifier))
+      (compound_statement
+        (statement
+          (switch_statement
+            (identifier)
+            (switch_body
+              (switch_clause
+                (attribute
+                  (identifier)
+                  (argument_list
+                    (identifier)))
+                (case_clause
+                  (case_selector
+                    (int_literal
+                      (decimal_int_literal)))
+                  (compound_statement)))
+              (switch_clause
+                (attribute
+                  (identifier)
+                  (argument_list
+                    (identifier)))
+                (default_alone_clause
+                  (compound_statement))))))))))

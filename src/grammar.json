@@ -2501,15 +2501,27 @@
       ]
     },
     "switch_clause": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "case_clause"
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "attribute"
+          }
         },
         {
-          "type": "SYMBOL",
-          "name": "default_alone_clause"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "case_clause"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "default_alone_clause"
+            }
+          ]
         }
       ]
     },

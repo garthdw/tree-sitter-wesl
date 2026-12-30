@@ -218,7 +218,7 @@ export default grammar({
         // switch statement
         switch_statement: $ => seq('switch', field('value', $._expression), field('body', $.switch_body)),
         switch_body: $ => seq(repeat($.attribute), '{', repeat1($.switch_clause), '}'),
-        switch_clause: $ => choice($.case_clause, $.default_alone_clause),
+        switch_clause: $ => seq(repeat($.attribute), choice($.case_clause, $.default_alone_clause)),
         case_clause: $ => seq('case', $._case_selectors, optional(':'), field('body', $.compound_statement)),
         default_alone_clause: $ => seq('default', optional(':'), field('body', $.compound_statement)),
         _case_selectors: $ => comma($.case_selector, { trail: true }),
