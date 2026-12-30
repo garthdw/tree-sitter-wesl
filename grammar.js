@@ -55,11 +55,11 @@ export default grammar({
         _literal: $ => choice($.int_literal, $.float_literal, $.bool_literal),
         bool_literal: $ => choice('true', 'false'),
         int_literal: $ => choice($.decimal_int_literal, $.hex_int_literal),
-        decimal_int_literal: $ => choice(/0[iu]?/, /[1-9][0-9]*[iu]?/),
-        hex_int_literal: $ => /0[xX][0-9a-fA-F]+[iu]?/,
+        decimal_int_literal: $ => choice(/0(l?[iu])?/, /[1-9][0-9]*(l?[iu])?/), // 'li', 'lu' and 'lf' are naga extensions
+        hex_int_literal: $ => /0[xX][0-9a-fA-F]+(l?[iu])?/,
         float_literal: $ => choice($._decimal_float_literal, $._hex_float_literal),
-        _decimal_float_literal: $ => choice(/0[fh]/, /[1-9][0-9]*[fh]/, /[0-9]*\.[0-9]+([eE][+-]?[0-9]+)?[fh]?/, /[0-9]+\.[0-9]*([eE][+-]?[0-9]+)?[fh]?/, /[0-9]+[eE][+-]?[0-9]+[fh]?/),
-        _hex_float_literal: $ => choice(/0[xX][0-9a-fA-F]*\.[0-9a-fA-F]+([pP][+-]?[0-9]+[fh]?)?/, /0[xX][0-9a-fA-F]+\.[0-9a-fA-F]*([pP][+-]?[0-9]+[fh]?)?/, /0[xX][0-9a-fA-F]+[pP][+-]?[0-9]+[fh]?/),
+        _decimal_float_literal: $ => choice(/0(l?f|h)/, /[1-9][0-9]*(l?f|h)/, /[0-9]*\.[0-9]+([eE][+-]?[0-9]+)?(l?f|h)?/, /[0-9]+\.[0-9]*([eE][+-]?[0-9]+)?(l?f|h)?/, /[0-9]+[eE][+-]?[0-9]+(l?f|h)?/),
+        _hex_float_literal: $ => choice(/0[xX][0-9a-fA-F]*\.[0-9a-fA-F]+([pP][+-]?[0-9]+(l?f|h)?)?/, /0[xX][0-9a-fA-F]+\.[0-9a-fA-F]*([pP][+-]?[0-9]+(l?f|h)?)?/, /0[xX][0-9a-fA-F]+[pP][+-]?[0-9]+(l?f|h)?/),
 
         // idents
         _ident: $ => seq($.identifier, $._disambiguate_template),

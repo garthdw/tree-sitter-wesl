@@ -1,0 +1,28 @@
+==================
+64-bit literals
+==================
+
+const a = 1lu + 0li + 0x1Flu;
+const b = 1.5lf + 1lf + 1e3lf;
+---
+
+(translation_unit
+  (global_decl
+    (global_value_decl
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (int_literal
+            (decimal_int_literal))
+          (int_literal
+            (decimal_int_literal)))
+        (int_literal
+          (hex_int_literal)))))
+  (global_decl
+    (global_value_decl
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (float_literal)
+          (float_literal))
+        (float_literal)))))

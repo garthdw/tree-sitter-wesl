@@ -293,17 +293,17 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "0[iu]?"
+          "value": "0(l?[iu])?"
         },
         {
           "type": "PATTERN",
-          "value": "[1-9][0-9]*[iu]?"
+          "value": "[1-9][0-9]*(l?[iu])?"
         }
       ]
     },
     "hex_int_literal": {
       "type": "PATTERN",
-      "value": "0[xX][0-9a-fA-F]+[iu]?"
+      "value": "0[xX][0-9a-fA-F]+(l?[iu])?"
     },
     "float_literal": {
       "type": "CHOICE",
@@ -323,23 +323,23 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "0[fh]"
+          "value": "0(l?f|h)"
         },
         {
           "type": "PATTERN",
-          "value": "[1-9][0-9]*[fh]"
+          "value": "[1-9][0-9]*(l?f|h)"
         },
         {
           "type": "PATTERN",
-          "value": "[0-9]*\\.[0-9]+([eE][+-]?[0-9]+)?[fh]?"
+          "value": "[0-9]*\\.[0-9]+([eE][+-]?[0-9]+)?(l?f|h)?"
         },
         {
           "type": "PATTERN",
-          "value": "[0-9]+\\.[0-9]*([eE][+-]?[0-9]+)?[fh]?"
+          "value": "[0-9]+\\.[0-9]*([eE][+-]?[0-9]+)?(l?f|h)?"
         },
         {
           "type": "PATTERN",
-          "value": "[0-9]+[eE][+-]?[0-9]+[fh]?"
+          "value": "[0-9]+[eE][+-]?[0-9]+(l?f|h)?"
         }
       ]
     },
@@ -348,15 +348,15 @@
       "members": [
         {
           "type": "PATTERN",
-          "value": "0[xX][0-9a-fA-F]*\\.[0-9a-fA-F]+([pP][+-]?[0-9]+[fh]?)?"
+          "value": "0[xX][0-9a-fA-F]*\\.[0-9a-fA-F]+([pP][+-]?[0-9]+(l?f|h)?)?"
         },
         {
           "type": "PATTERN",
-          "value": "0[xX][0-9a-fA-F]+\\.[0-9a-fA-F]*([pP][+-]?[0-9]+[fh]?)?"
+          "value": "0[xX][0-9a-fA-F]+\\.[0-9a-fA-F]*([pP][+-]?[0-9]+(l?f|h)?)?"
         },
         {
           "type": "PATTERN",
-          "value": "0[xX][0-9a-fA-F]+[pP][+-]?[0-9]+[fh]?"
+          "value": "0[xX][0-9a-fA-F]+[pP][+-]?[0-9]+(l?f|h)?"
         }
       ]
     },
