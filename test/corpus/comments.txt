@@ -1,0 +1,84 @@
+==================
+Block comment that ends in two stars
+==================
+
+/** Doc **/
+fn a() {}
+---
+
+(translation_unit
+  (block_comment)
+  (global_decl
+    (function_decl
+      (function_header
+        (identifier))
+      (compound_statement))))
+
+==================
+Block comment of stars only
+==================
+
+/***/
+fn a() {}
+---
+
+(translation_unit
+  (block_comment)
+  (global_decl
+    (function_decl
+      (function_header
+        (identifier))
+      (compound_statement))))
+
+==================
+Nested block comment
+==================
+
+/* a /* b **/ c */
+fn a() {}
+---
+
+(translation_unit
+  (block_comment)
+  (global_decl
+    (function_decl
+      (function_header
+        (identifier))
+      (compound_statement))))
+
+==================
+Line comment with an operator in a template list
+==================
+
+const x = array<f32, // a > b
+  3>(1.0, 2.0, 3.0);
+---
+
+(translation_unit
+  (global_decl
+    (global_value_decl
+      (identifier)
+      (call_expression
+        (identifier)
+        (template_list
+          (template_args_start)
+          (identifier)
+          (line_comment)
+          (int_literal
+            (decimal_int_literal))
+          (template_args_end))
+        (argument_list
+          (float_literal)
+          (float_literal)
+          (float_literal))))))
+
+==================
+Unterminated block comment
+:error
+==================
+
+/* open
+fn a() {}
+---
+
+

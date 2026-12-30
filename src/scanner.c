@@ -681,19 +681,17 @@ static bool lexer_match_block_comment(Lexer *lexer) {
   }
 
   size_t nesting = 1;
-  while (nesting > 0 && !lexer_match(lexer, kEOF)) {
-    // TODO(dneto): If we match '/' but not '*' there is no way to un-advance
-    // back to make '/' the lookahead.
-    if (lexer_match(lexer, '/') && lexer_match(lexer, '*')) {
+  while (nesting > 0 && lexer_peek(lexer) != kEOF) {
+    // The code point after a lone '/' or '*' is left for the next iteration,
+    // as it may start a delimiter itself: "**/".
+    CodePoint code_point = lexer_next(lexer);
+    if (code_point == '/' && lexer_match(lexer, '*')) {
       nesting++;
-      // TODO(dneto): Same here, need to be able to un-advance to before '*'
-    } else if (lexer_match(lexer, '*') && lexer_match(lexer, '/')) {
+    } else if (code_point == '*' && lexer_match(lexer, '/')) {
       nesting--;
-    } else {
-      lexer_next(lexer);
     }
   }
-  return true;
+  return nesting == 0;
 }
 
 typedef struct {
@@ -796,8 +794,15 @@ static void classify_template_args(Scanner *scanner, Lexer *lexer) {
   while (!stack_entry_array_empty(&lt_stack) && !lexer_match(lexer, kEOF)) {
     lexer_skip_blankspace(lexer);
 
-    // TODO: skip line-ending comments.
     if (lexer_match_block_comment(lexer)) {
+      continue;
+    }
+    // Failing to match a block comment consumes a '/', so another one here is
+    // the second of a line comment.
+    if (lexer_match(lexer, '/')) {
+      while (lexer_peek(lexer) != '\n' && lexer_peek(lexer) != kEOF) {
+        lexer_next(lexer);
+      }
       continue;
     }
 
