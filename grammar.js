@@ -92,7 +92,7 @@ export default grammar({
         attribute: $ => prec.right(seq('@', field('name', $.identifier), field('arguments', optional($._argument_expression_list)))), // precedence: a parenthesis following an attribute is always part of the attribute.
 
         // declarations
-        global_decl: $ => seq(repeat($.attribute), optional($.visibility), choice(';', $.global_variable_decl, $.global_value_decl, $.type_alias_decl, $.struct_decl, $.function_decl, $.const_assert_statement, $.compound_global_decl)),
+        global_decl: $ => seq(repeat($.attribute), optional($.visibility), choice(';', $.global_variable_decl, $.global_value_decl, $.type_alias_decl, $.struct_decl, $.function_decl, seq($.const_assert_statement, ';'), $.compound_global_decl)),
         compound_global_decl: $ => seq("{", repeat($.global_decl), "}"), // WESL extension
 
         // structs

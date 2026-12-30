@@ -830,8 +830,17 @@
               "name": "function_decl"
             },
             {
-              "type": "SYMBOL",
-              "name": "const_assert_statement"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "const_assert_statement"
+                },
+                {
+                  "type": "STRING",
+                  "value": ";"
+                }
+              ]
             },
             {
               "type": "SYMBOL",

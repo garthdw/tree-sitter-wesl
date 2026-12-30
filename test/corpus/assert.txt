@@ -1,0 +1,20 @@
+==================
+Const assertion of a module
+==================
+
+const_assert a < b;
+const c = 1;
+---
+
+(translation_unit
+  (global_decl
+    (const_assert_statement
+      (binary_expression
+        (identifier)
+        (less_than)
+        (identifier))))
+  (global_decl
+    (global_value_decl
+      (identifier)
+      (int_literal
+        (decimal_int_literal)))))
